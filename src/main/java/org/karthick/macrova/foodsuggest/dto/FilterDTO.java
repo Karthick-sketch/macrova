@@ -1,4 +1,4 @@
-package org.karthick.macrova.aifoodsuggest.dto;
+package org.karthick.macrova.foodsuggest.dto;
 
 import lombok.Data;
 
@@ -8,5 +8,4 @@ public class FilterDTO {
   private String mealFilter;
   private String mealTypeFilter;
   private String dietTypeFilter;
-  private String cuisineFilter;
 }

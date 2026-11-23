@@ -6,13 +6,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import org.karthick.macrova.aichatservice.model.*;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 @Service
 public class OpenRouterLLMService implements LLMService {
@@ -20,28 +18,28 @@ public class OpenRouterLLMService implements LLMService {
   private static final String URL =
     "https://openrouter.ai/api/v1/chat/completions";
 
-  private final RestTemplate restTemplate;
+  private final RestClient restClient;
   private final String model;
   private final String apiKey;
 
   public OpenRouterLLMService(
-    RestTemplate restTemplate,
+    RestClient restClient,
     @Value("${llm.openrouter.model}") String model,
     @Value("${llm.openrouter.api-key}") String apiKey
   ) {
-    this.restTemplate = restTemplate;
+    this.restClient = restClient;
     this.model = model;
     this.apiKey = apiKey;
   }
 
   @Override
   public String chat(ChatModel chatModel) throws JsonProcessingException {
-    ResponseEntity<String> response = restTemplate.exchange(
-      URL,
-      HttpMethod.valueOf("POST"),
-      getHttpEntity(chatModel),
-      String.class
-    );
+    ResponseEntity<String> response = restClient
+      .post()
+      .uri(URL)
+      .headers(headers -> headers.addAll(getHeaders()))
+      .retrieve()
+      .toEntity(String.class);
     return getContent(response.getBody());
   }
 
@@ -55,11 +53,11 @@ public class OpenRouterLLMService implements LLMService {
     return chat(buildRetryChatModel(prompt));
   }
 
-  private HttpEntity<ChatModel> getHttpEntity(ChatModel chatModel) {
+  private HttpHeaders getHeaders() {
     HttpHeaders headers = new HttpHeaders();
     headers.add(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
     headers.add(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE);
-    return new HttpEntity<>(chatModel, headers);
+    return headers;
   }
 
   private String getContent(String body) throws JsonProcessingException {

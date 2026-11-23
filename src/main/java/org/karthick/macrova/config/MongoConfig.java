@@ -2,11 +2,11 @@ package org.karthick.macrova.config;
 
 import java.time.*;
 import java.util.*;
+import org.jspecify.annotations.NonNull;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.mongodb.config.AbstractMongoClientConfiguration;
 import org.springframework.data.mongodb.core.convert.MongoCustomConversions;
-import org.springframework.lang.NonNull;
 
 @Configuration
 public class MongoConfig extends AbstractMongoClientConfiguration {

@@ -7,6 +7,7 @@ import java.time.format.TextStyle;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 import lombok.AllArgsConstructor;
+import org.jspecify.annotations.NonNull;
 import org.karthick.macrova.dietplan.dto.*;
 import org.karthick.macrova.dietplan.entity.*;
 import org.karthick.macrova.dietplan.enums.PlanStatus;
@@ -20,7 +21,6 @@ import org.karthick.macrova.shared.model.MacrosTrack;
 import org.karthick.macrova.shared.model.MealKcal;
 import org.karthick.macrova.util.NutrientsCalculator;
 import org.karthick.macrova.util.constants.MacrosConstants;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
 @Service

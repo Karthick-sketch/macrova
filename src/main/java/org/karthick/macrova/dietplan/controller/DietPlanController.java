@@ -2,6 +2,7 @@ package org.karthick.macrova.dietplan.controller;
 
 import java.util.List;
 import lombok.AllArgsConstructor;
+import org.jspecify.annotations.NonNull;
 import org.karthick.macrova.dietplan.dto.*;
 import org.karthick.macrova.dietplan.entity.*;
 import org.karthick.macrova.dietplan.service.DietPlanService;
@@ -9,7 +10,6 @@ import org.karthick.macrova.exception.BadRequestException;
 import org.karthick.macrova.shared.model.MacrosTrack;
 import org.karthick.macrova.shared.model.MealKcal;
 import org.karthick.macrova.util.constants.MacrosConstants;
-import org.springframework.lang.NonNull;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
